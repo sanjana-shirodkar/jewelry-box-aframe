@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+#overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  z-index: 10;
+  color: #222;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2); /* Stronger shadow for a 'finished' look */
+}
+
+#overlay h1 {
+  margin: 0;
+  font-size: 2.5em;
+  color: #8A2BE2; /* Elegant purple heading */
+}
+
+#overlay p {
+  font-size: 1.1em;
+  margin-top: 10px;
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Final Submission: Exquisite Jewelry Box</title>
+
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="https://unpkg.com/aframe-environment-component@1.3.3/dist/aframe-environment-component.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="components.js"></script>
+</head>
+
+<body>
+  <div id="overlay">
+    <h1>Our Exquisite Ring Collection</h1>
+    <p>Explore our beautiful rings. Click on any ring to learn more!</p>
+  </div>
+
+  <a-scene shadow="type: basic" renderer="colorManagement: true">
+    
+    <a-entity environment="
+      preset: contact;
+      skyType: atmosphere;
+      skyColor: #bbddee; 
+      horizonColor: #e5efff;
+      groundColor: #555; /* Darker ground for contrast */
+      groundTexture: walkernoise;
+      shadow: true; 
+      fog: 0.1;
+      dressing: none; /* Keep the scene clean */
+    "></a-entity>
+
+    <a-entity id="rig" position="0 1.6 3"> 
+      <a-camera look-controls wasd-controls>
+        <a-cursor color="#FFD700" scale="0.5 0.5 0.5"></a-cursor> 
+      </a-camera>
+    </a-entity>
+
+    <a-entity light="type: directional; intensity: 1.5; castShadow: true; color: #ffffff" 
+              position="-3 4 3"></a-entity>
+    <a-entity light="type: ambient; intensity: 0.3; color: #ffffff"></a-entity>
+    <a-entity light="type: point; intensity: 0.6; distance: 5; decay: 1; color: #b3ccff" 
+              position="0 2 -4"></a-entity>
+
+    <a-box position="0 0 -2.5" rotation="0 0 0" 
+           width="5" height="0.1" depth="3" 
+           color="#3a3a3a" shadow="receive: true; cast: true">
+    </a-box>
+<a-entity position="0 0.05 -2.5"> 
+    
+    <a-entity gltf-model="assets/ring1.glb"
+              position="-2 0.1 0" 
+              rotation="90 0 -90" 
+              scale="0.15 0.15 0.15" 
+              ring-interaction="ringName: The Enchanted Band">
+    </a-entity>
+
+    <a-entity gltf-model="assets/ring2.glb"
+              position="0 0.1 0" 
+              rotation="-90 0 0" 
+              scale="0.15 0.15 0.15" 
+              ring-interaction="ringName: The Radiant Solitaire">
+    </a-entity>
+
+    <a-entity gltf-model="assets/ring3.glb"
+              position="2 0.1 0" 
+              rotation="90 0 -90" 
+              scale="0.15 0.15 0.15" 
+              ring-interaction="ringName: The Classic Gold Ring">
+    </a-entity>
+
+</a-entity>
+    
+  </a-scene>
+</body>
+</html>
